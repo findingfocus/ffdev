@@ -710,7 +710,7 @@
 	{#snippet bannerBox()}
 		<div class="tb-banner" bind:this={bannerEl} style:height>
 			<canvas bind:this={canvasEl} class:tb-hidden={!ready}></canvas>
-			<div class="tb-placeholder" class:tb-hide={ready} aria-hidden="true"><div class="tb-shimmer"></div></div>
+			<div class="tb-placeholder shimmer-placeholder" class:tb-hide={ready} aria-hidden="true"><div class="shimmer-sweep"></div></div>
 			{#if glError}
 				<img class="tb-fallback" src={bgSrc} alt="" />
 			{/if}
@@ -797,32 +797,12 @@
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
-		background: linear-gradient(135deg, #141021 0%, #0e0b1e 55%, #1a1430 100%);
 		opacity: 1;
 		transition: opacity 0.6s ease;
 		pointer-events: none;
 	}
 	.tb-placeholder.tb-hide {
 		opacity: 0;
-	}
-	.tb-shimmer {
-		position: absolute;
-		inset: -50%;
-		background: linear-gradient(
-			100deg,
-			transparent 30%,
-			rgba(255, 255, 255, 0.06) 50%,
-			transparent 70%
-		);
-		animation: tb-sweep 1.6s linear infinite;
-	}
-	@keyframes tb-sweep {
-		from {
-			transform: translateX(-25%);
-		}
-		to {
-			transform: translateX(25%);
-		}
 	}
 	.tb-fallback {
 		position: absolute;

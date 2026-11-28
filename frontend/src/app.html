@@ -6,6 +6,14 @@
 		%sveltekit.head%
 		<link rel="icon" href="%sveltekit.assets%/favicon.ico" />
 		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
+		<link
+			rel="preload"
+			as="image"
+			href="/images/sandias.webp"
+			imagesrcset="/images/sandias-mobile.webp 960w, /images/sandias.webp 1920w"
+			imagesizes="100vw"
+			fetchpriority="high"
+		/>
 <!--		<link rel="icon" href="/icon.svg" type="image/svg+xml">-->
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 		<link rel="manifest" href="%sveltekit.assets%/manifest.json">

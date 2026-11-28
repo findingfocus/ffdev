@@ -71,10 +71,10 @@
 
     import Code from '$lib/components/Code.svelte';
     import TashioBanner from '$lib/components/TashioBanner.svelte';
+    import SmoothImage from '$lib/components/SmoothImage.svelte';
     import trattelCode from '$lib/code/trattel.py?raw';
     import sonicPiCode from '$lib/code/sonicPi.rb?raw';
     import artistPrayerCode from '$lib/code/artistPrayer.c?raw';
-    let loaded = $state(false);
 </script>
 
 <div class="mb-8 rounded-lg overflow-hidden border-2 border-black hover:border-[#335b7f] transition-all duration-300 hover:scale-[1.01] hover:shadow-lg">
@@ -91,13 +91,9 @@
 <p>Built with SvelteKit 5, Stripe, SQLite, Nginx, and Docker. We now offer a sticker pack sold in the <a class="text-cyan-500 hover:text-cyan-400 transition duration-150" href="https://saltomanga.com/shop" target="_blank" rel="noopener noreferrer">shop</a></p>
 <br>
 <svelte:head>
-    <link rel="preconnect" href="https://res.cloudinary.com"/>
-    <link
-            rel="preload"
-            as="image"
-            fetchpriority="high"
-            href="https://res.cloudinary.com/dh8nskoaz/image/upload/f_auto,q_auto,w_1200/v1756010386/saltomanga_lo6yyf.webp"
-    />
+    <link rel="preload" as="image" href="/banner/volcano.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/banner/logoFire.webp" />
+    <link rel="preload" as="image" href="/images/saltomanga-1200.webp" fetchpriority="high" />
 </svelte:head>
 <a
         href="https://saltomanga.com"
@@ -105,25 +101,17 @@
         rel="noopener noreferrer"
         class="block w-full rounded-lg overflow-hidden border-2 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg"
 >
-    <div class="relative w-full rounded-lg overflow-hidden">
-        <img
-                src="https://res.cloudinary.com/dh8nskoaz/image/upload/f_auto,q_auto,e_blur:1000,w_50/v1756010386/saltomanga_lo6yyf.webp"
-                alt=""
-                class="absolute inset-0 w-full h-full object-cover scale-110 transition-opacity duration-300"
-                class:opacity-0={loaded}
-                aria-hidden="true"
-        />
-        <img
-                src="https://res.cloudinary.com/dh8nskoaz/image/upload/f_auto,q_auto,w_1200/v1756010386/saltomanga_lo6yyf.webp"
-                alt="Saltomanga website"
-                width="1196"
-                height="673"
-                class="relative w-full rounded-lg transition-opacity duration-300"
-                class:opacity-0={!loaded}
-                onload={() => loaded = true}
-                fetchpriority="high"
-        />
-    </div></a>
+    <SmoothImage
+        src="/images/saltomanga-1200.webp"
+        alt="Saltomanga website"
+        width={1200}
+        height={675}
+        loading="eager"
+        fetchpriority="high"
+        class="w-full rounded-lg"
+        imgClass="w-full h-auto block rounded-lg"
+    />
+</a>
 <h2 class="text-xl font-bold mb-2 mt-6">Comic Strip</h2>
 <p>I host my comics on my art website <a class="text-cyan-500 hover:text-cyan-400 transition duration-150" href="https://findingfocus.art" target="_blank" rel="noopener noreferrer">findingfocus.art</a></p>
 <p>The site is built using React, TypeScript, Tailwind, deployed with Nginx and Docker. There are over 300 comics included and some are multi-panel and some are animated.</p>
@@ -135,11 +123,14 @@
             rel="noopener noreferrer"
             class="block w-full rounded-lg overflow-hidden border-2 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg h-full"
     >
-        <img
-                class="w-full rounded-lg h-full"
-                alt="Comic Strip - Be Prepared"
-                src="https://res.cloudinary.com/dh8nskoaz/image/upload/v1756011953/2021-04-20_COMIC_BE-PREPARED_1of1_qhy4hn.webp"
-        >
+        <SmoothImage
+            src="/images/2021-04-20_COMIC_BE-PREPARED_1of1.webp"
+            alt="Comic Strip - Be Prepared"
+            width={1000}
+            height={657}
+            class="w-full h-full rounded-lg"
+            imgClass="w-full h-full object-cover rounded-lg"
+        />
     </a>
 
     <a
@@ -148,11 +139,14 @@
             rel="noopener noreferrer"
             class="block w-full rounded-lg overflow-hidden border-2 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg h-full"
     >
-        <img
-                class="w-full rounded-lg h-full"
-                alt="Comic Strip - TMNT"
-                src="https://res.cloudinary.com/dh8nskoaz/image/upload/v1756012133/2022-06-17_COMIC_TMNT_1of1_mdnlxs.webp"
-        >
+        <SmoothImage
+            src="/images/2022-06-17_COMIC_TMNT_1of1.webp"
+            alt="Comic Strip - TMNT"
+            width={1000}
+            height={922}
+            class="w-full h-full rounded-lg"
+            imgClass="w-full h-full object-cover rounded-lg"
+        />
     </a>
 </div>
 

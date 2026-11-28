@@ -5,6 +5,7 @@
 	import {linear} from "svelte/easing";
 	import { onMount } from 'svelte';
 	import {page} from "$app/state";
+	import SmoothImage from '$lib/components/SmoothImage.svelte';
 
 	let { children } = $props();
 
@@ -17,8 +18,16 @@
 	let isMobile = $state(true); // Assume mobile by default
 	let mounted = $state(false);
 	let isResizing = $state(false); // Track if changes are from resize
+	let bgLoaded = $state(false);
+	let bgImg: HTMLImageElement | undefined = $state();
+
+	const sandiasLqip =
+		'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASogABIAPtFcpUyoJSOiMBgIAQAaCWcAxNg0bnpnvMt9Ia7L+VV2PHYPmgAA/rF4aLZOnljT3VDM4qECIY13geQIMWPr0aV6x5hid5GeHQ0Ye7+cnFZPJsGelp7q/2W/iU/zCSlRwW9feGeOMkltN/EoTUbv218BgnzovaytvqhEZeJEOXEr2arHLDGtEujerkS7n2gA';
 
 	onMount(() => {
+		if (bgImg?.complete && bgImg.naturalWidth > 0) {
+			bgLoaded = true;
+		}
 		document.documentElement.style.backgroundColor = "#2b4f6e";
 		document.body.style.backgroundColor = "#2b4f6e";
 		// Check if we're on mobile
@@ -69,16 +78,30 @@
     <style>
 		/* Ensure the background color is set from the start */
 		:root, html, body {
-			background-color: #070F26;
+			background-color: #2b4f6e;
 		}
 	</style>
 </svelte:head>
 
 <div class="flex flex-col min-h-screen w-full relative overflow-hidden text-right z-0">
-	<img
-			src="/images/sandias.png"
+	<div class="fixed top-0 left-0 w-full h-[105vh] z-0 inset-0 bg-[#0a1b4d]/60 mix-blend-multiply md:translate-y-0 -translate-y-18 overflow-hidden pointer-events-none">
+		<div
+			aria-hidden="true"
+			class="absolute inset-0 bg-cover bg-center scale-105 blur-xl"
+			style="background-image: url('{sandiasLqip}');"
+		></div>
+		<img
+			bind:this={bgImg}
+			src="/images/sandias.webp"
+			srcset="/images/sandias-mobile.webp 960w, /images/sandias.webp 1920w"
+			sizes="100vw"
 			alt="Sandias Mountains"
-			class="fixed top-0 left-0 w-full h-[105vh] object-cover bg-fixed bg-left bg-no-repeat z-0 inset-0 bg-[#0a1b4d]/60 mix-blend-multiply md:translate-y-0 -translate-y-18">
+			fetchpriority="high"
+			decoding="async"
+			onload={() => (bgLoaded = true)}
+			class="absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ease-out {bgLoaded ? 'opacity-100' : 'opacity-0'}"
+		/>
+	</div>
 <!--	<div class="absolute inset-0 bg-[#0a1b4d]/70"></div>-->
     <div class="fixed top-[-100vh] left-0 right-0 h-[200vh] pointer-events-none z-0 bg-[#0a1b4d]/60 mix-blend-multiply saturate-60"></div>
 	<div class="fixed bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-black to-transparent pointer-events-none z-10"></div>
@@ -87,11 +110,16 @@
 	<div class="mx-auto mt-0 z-15 w-full">
 		<!-- Container with aspect ratio placeholder that maintains space -->
 		<div class="relative w-full max-w-[1100px] mx-auto" style="aspect-ratio: 5/1;">
-			<img
-					src="/images/MATRIX001.png"
-					id="videoPlaceholder"
-					class="absolute top-0 left-0 w-full h-full object-cover"
-					alt="Video preview"
+			<SmoothImage
+				id="videoPlaceholder"
+				src="/images/MATRIX001.webp"
+				alt="Video preview"
+				width={2000}
+				height={400}
+				loading="eager"
+				fetchpriority="high"
+				class="absolute top-0 left-0 w-full h-full bg-transparent"
+				imgClass="w-full h-full object-cover"
 			/>
 
 			<!-- Video positioned absolutely to fill the container -->

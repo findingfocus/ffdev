@@ -1,22 +1,22 @@
 <script>
     import Link from '$lib/components/Link.svelte';
+    import SmoothImage from '$lib/components/SmoothImage.svelte';
 </script>
 
 <h2 class="text-xl font-bold mb-2">About Me</h2>
 
 <div class="flex flex-col items-center justify-center ml-4 float-right">
     <a href="https://www.linkedin.com/in/findingfocusdev/" target="_blank" rel="noopener noreferrer" title="Paul's Linked-In Profile">
-        <!-- Image for mobile with placeholder background -->
-        <div class="w-34 h-34 md:hidden bg-blue-950 rounded-xl">
-            <img src="/images/headshot-square.webp" alt="Paul Thompson"
-                 class="w-full h-full object-cover border-2 rounded-xl border-gray-800 hover:border-[#335b7f] hover:scale-[1.05] transition duration-300">
-        </div>
-
-        <!-- Image for desktop with placeholder background -->
-        <div class="w-44 h-44 hidden md:block bg-blue-950 rounded-xl">
-            <img src="/images/headshot-square.webp" alt="Paul Thompson"
-                 class="w-full h-full object-cover border-2 rounded-xl border-gray-800 hover:border-[#335b7f] transition duration-300 hover:scale-[1.03]">
-        </div>
+        <SmoothImage
+            src="/images/headshot-square.webp"
+            alt="Paul Thompson"
+            width={500}
+            height={500}
+            loading="eager"
+            fetchpriority="high"
+            class="w-34 h-34 md:w-44 md:h-44 rounded-xl border-2 border-gray-800 hover:border-[#335b7f] hover:scale-[1.03] transition duration-300"
+            imgClass="w-full h-full object-cover"
+        />
     </a>
     <a href="/documents/resume.pdf" target="_blank" rel="noopener noreferrer">
         <button type="button" class="mt-2 px-3 py-2 bg-[#335b7f] text-white rounded-xl hover:bg-[#2d4d6e] border-0 border-black transition shadow-xl duration-300 hover:scale-[1.03]">View Resume</button>
@@ -44,7 +44,14 @@
 
 <div class="mx-auto text-center mt-5 max-w-2xl border-3 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg">
     <a href="https://certifications.cnm.edu/certificate/d9358ee5c01351c4a8c1ec16d0eb7288" target="_blank">
-        <img src="images/DeepDiveCertificate.webp" class="w-full" alt="Deep Dive Full Stack Blockchain Certificate">
+        <SmoothImage
+            src="/images/DeepDiveCertificate.webp"
+            alt="Deep Dive Full Stack Blockchain Certificate"
+            width={1528}
+            height={1170}
+            class="w-full"
+            imgClass="w-full h-auto block"
+        />
     </a>
 </div>
 
@@ -52,6 +59,13 @@
 <p class="italic">Harvard's CS50x: CS50's Introduction to Computer Science</p>
 <div class="mx-auto text-center mt-5 max-w-2xl mb-8 border-2 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg">
     <a href="https://courses.edx.org/certificates/eb843c36ff1d4bd5bfde1bbfdb9925b3">
-        <img src="images/CS50xCertificate.png" class="w-full " alt="Deep Dive Full Stack Blockchain Certificate">
+        <SmoothImage
+            src="/images/CS50xCertificate.webp"
+            alt="Harvard CS50x Certificate"
+            width={907}
+            height={661}
+            class="w-full"
+            imgClass="w-full h-auto block"
+        />
     </a>
 </div>

@@ -8,3 +8,35 @@
 html {
     font-size: 18px;
 }
+
+.shimmer-placeholder {
+    background: linear-gradient(135deg, #141021 0%, #0e0b1e 55%, #1a1430 100%);
+}
+
+.shimmer-sweep {
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 70%
+    );
+    animation: shimmer-sweep 1.6s linear infinite;
+}
+
+@keyframes shimmer-sweep {
+    from {
+        transform: translateX(-25%);
+    }
+    to {
+        transform: translateX(25%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shimmer-sweep {
+        animation: none;
+    }
+}
