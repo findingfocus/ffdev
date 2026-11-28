@@ -32,3 +32,6 @@ EXPOSE 3000
 
 # Command to run the application
 CMD ["node", "./build/index.js"]
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1
