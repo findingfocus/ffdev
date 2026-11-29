@@ -28,7 +28,7 @@
 			<a href="https://youtube.com/findingfocus" class="inline-block px-2 py-2 border-0 border-black bg-red-700 text-white font-medium rounded-xl shadow-md hover:bg-red-600 transition duration-300 hover:scale-[1.03]">YouTube</a>
 		</p>
 
-		<p class="mb-3">Want to see how Tashio Tempo is built? Tune into my 24/7 devlog stream:
+		<p class="mb-3">Tune in anytime for 24/7 devlogs on:
 			<a href="https://tashio.tv" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-2 border-0 border-black bg-[#335b7f] text-white font-medium rounded-xl shadow-md hover:bg-[#2d4d6e] transition duration-300 hover:scale-[1.03]">TashioTV</a>
 		</p>
 
