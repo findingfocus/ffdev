@@ -5,7 +5,7 @@
 
 <h2 class="text-xl font-bold mb-2">About Me</h2>
 
-<div class="flex flex-col items-center justify-center ml-4 float-right">
+<div class="flex flex-col items-center justify-center ml-4 mb-6 float-right">
     <a href="https://www.linkedin.com/in/findingfocusdev/" target="_blank" rel="noopener noreferrer" title="Paul's Linked-In Profile">
         <SmoothImage
             src="/images/headshot-square.webp"
@@ -42,8 +42,8 @@
 <div class="mt-4"></div>
 <p class="italic">Deep Dive Coding Bootcamp: Fullstack Web Development</p>
 
-<div class="mx-auto text-center mt-5 max-w-2xl border-3 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg">
-    <a href="https://certifications.cnm.edu/certificate/d9358ee5c01351c4a8c1ec16d0eb7288" target="_blank">
+<div class="clear-both mx-auto text-center mt-6 max-w-2xl border-3 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg">
+    <a class="block" href="https://certifications.cnm.edu/certificate/d9358ee5c01351c4a8c1ec16d0eb7288" target="_blank">
         <SmoothImage
             src="/images/DeepDiveCertificate.webp"
             alt="Deep Dive Full Stack Blockchain Certificate"
@@ -58,7 +58,7 @@
 <div class="mt-8"></div>
 <p class="italic">Harvard's CS50x: CS50's Introduction to Computer Science</p>
 <div class="mx-auto text-center mt-5 max-w-2xl mb-8 border-2 border-black hover:border-[#335b7f] transition-transform duration-300 hover:scale-[1.01] hover:shadow-lg">
-    <a href="https://courses.edx.org/certificates/eb843c36ff1d4bd5bfde1bbfdb9925b3">
+    <a class="block" href="https://courses.edx.org/certificates/eb843c36ff1d4bd5bfde1bbfdb9925b3">
         <SmoothImage
             src="/images/CS50xCertificate.webp"
             alt="Harvard CS50x Certificate"
